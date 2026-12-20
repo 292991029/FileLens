@@ -23,7 +23,7 @@ class Tests
             if(args.Contains("preview")) {
                 Desktop.Setup().ShutdownMode=System.Windows.ShutdownMode.OnExplicitShutdown;
                 var ui=new App();
-                Render(ui.Window,"welcome");HitTest(ui.Window);
+                Render(ui.Window,"welcome");HitTest(ui.Window);DisplayChecks(ui.Window);
                 ui.Get<Button>("Example").RaiseEvent(new System.Windows.RoutedEventArgs(Button.ClickEvent));
                 Expect(ui.Get<ListBox>("Rows").Items.Count==4 && !ui.Get<Button>("Gather").IsEnabled,"sample opens via homepage without file collection");
                 Render(ui.Window,"results");
@@ -41,7 +41,7 @@ class Tests
                 Expect(query.Text=="" && ui.Get<ListBox>("Rows").Items.Count==4 && !ui.Get<Button>("ClearSearch").IsVisible,"clear search restores current category");
                 ui.Get<ListBox>("Sources").SelectedIndex=1;
                 Render(ui.Window,"small",928,568);
-                ui.Get<Button>("Mode").RaiseEvent(new System.Windows.RoutedEventArgs(Button.ClickEvent));
+                Theme(ui.Window,2);
                 Render(ui.Window,"dark");
                 ui.Window.Close();
             }

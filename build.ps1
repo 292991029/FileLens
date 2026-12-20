@@ -18,7 +18,7 @@ try {
     & .\work\Icon.exe
     if ($LASTEXITCODE) { throw 'Icon generation failed' }
     $sources = Get-ChildItem src\*.cs | Select-Object -ExpandProperty FullName
-    $common = $options + $sources + @('/resource:src\Shell.xaml,Shell.xaml','/resource:src\Theme.xaml,Theme.xaml',"/resource:work\app.ico,app.ico",'/win32icon:work\app.ico','/win32manifest:src\app.manifest')
+    $common = $options + $sources + @('/resource:LICENSE,LICENSE','/resource:src\Shell.xaml,Shell.xaml','/resource:src\Theme.xaml,Theme.xaml',"/resource:work\app.ico,app.ico",'/win32icon:work\app.ico','/win32manifest:src\app.manifest')
     & $compiler @common /target:winexe "/out:$name.exe"
     if ($LASTEXITCODE) { throw 'App compilation failed' }
     Write-Host "Built $name.exe"

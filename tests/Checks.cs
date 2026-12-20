@@ -9,6 +9,39 @@ using System.Windows.Threading;
 internal static class Checks
 {
     internal static int Count;
+    internal static void Theme(Window w,int index)
+    {
+        var menu=((System.Windows.Controls.Button)w.FindName("Mode")).ContextMenu;
+        var item=(System.Windows.Controls.MenuItem)menu.Items[index];
+        item.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.MenuItem.ClickEvent));
+        Expect(item.IsChecked,"appearance choice "+index);
+    }
+    internal static void DisplayChecks(Window w)
+    {
+        var original=w.Resources["Paper"].ToString();
+        Theme(w,2);Expect(w.Resources["Paper"].ToString()=="#FF22252B","dark override");
+        Theme(w,1);Expect(w.Resources["Paper"].ToString()=="#FFFFFFFF","light override");
+        Theme(w,0);Expect(w.Resources["Paper"].ToString()==original,"restore system appearance");
+        var a=new Rect(-1920,-200,1920,1040);
+        Expect(FileLens.DisplayFit.Fit(new Rect(-2100,300,2100,800),a)==new Rect(-1920,40,1920,800),"negative-coordinate display and work area");
+        Expect(FileLens.DisplayFit.Fit(a,new Rect(0,0,1366,728))==new Rect(0,0,1366,728),"removed secondary monitor");
+        var width=w.Width;var height=w.Height;
+        foreach(int dpi in new[]{96,120,144,168,192}){
+            w.Width=Math.Min(width,1366*96d/dpi);w.Height=Math.Min(height,728*96d/dpi);
+            w.UpdateLayout();Pump(60);
+            Expect(w.ActualWidth*dpi/96<=1367 && w.ActualHeight*dpi/96<=729,"fits work area at "+dpi+" dpi");
+            var bitmap=new RenderTargetBitmap((int)Math.Ceiling(w.ActualWidth*dpi/96),(int)Math.Ceiling(w.ActualHeight*dpi/96),dpi,dpi,PixelFormats.Pbgra32);
+            bitmap.Render(w);
+            foreach(var name in new[]{"Exit","Mode","Example","ChooseDir"}){
+                var c=(FrameworkElement)w.FindName(name);
+                var bounds=c.TransformToAncestor(w).TransformBounds(new Rect(c.RenderSize));
+                Expect(c.IsVisible && bounds.Width>0 && bounds.Top>=0 && bounds.Left>=0 && bounds.Right<=w.ActualWidth+1 && bounds.Bottom<=w.ActualHeight+1,"visible "+name+" at "+dpi+" dpi");
+            }
+            var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(bitmap));
+            using(var file=File.Create("work/dpi-"+dpi+".png"))png.Save(file);
+        }
+        w.Width=width;w.Height=height;Pump(60);
+    }
     internal static void Expect(bool result,string name)
     {
         if(!result) throw new InvalidOperationException("FAILED: "+name);

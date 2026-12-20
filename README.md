@@ -1,12 +1,16 @@
-# FileLens 0.3.0 · 对比文件夹和 ZIP，找出漏掉的文件
+# FileLens 0.3.1 · 对比文件夹和 ZIP，找出漏掉的文件
 
 面向 Windows 的本地备份比较工具。把几个相似的文件夹和 ZIP 一起拖进来，选中打算保留的那份，就能看到它缺少哪些文件内容、哪些路径存在多个版本，以及哪些文件只是换了位置。
 
+[下载 Windows 便携版](https://github.com/292991029/FileLens/releases/latest/download/FileLens-portable.zip) · [发布记录与校验值](https://github.com/292991029/FileLens/releases) · [MIT 许可证](LICENSE)
+
+解压后运行 `FileLens.exe`。Windows 10/11，需 .NET Framework 4.8 或兼容版本。下载包内附 MIT 许可证，再分发时请保留。
+
 ![对比结果](docs/results.png)
 
-[打开首页预览](docs/welcome.png) · [深色模式](docs/dark.png) · [搜索预览](docs/search.png) · [本版验证](docs/CHECKS.md) · [0.2.0 测试记录](docs/STABILITY.md)
+[打开首页预览](docs/welcome.png) · [深色模式](docs/dark.png) · [搜索预览](docs/search.png) · [0.3.0 测试记录](docs/CHECKS.md) · [0.2.0 测试记录](docs/STABILITY.md)
 
-标题栏的月亮或太阳切换当前窗口的明暗外观。长文件名优先保留开头和扩展名，悬停可查看全名。双击结果或按 Enter 打开详情侧栏，按 Esc 返回。
+默认跟随 Windows 应用主题。点击标题栏的太阳或月亮，选择跟随系统、浅色或深色。手动选择在当前进程内有效，重新启动后恢复跟随系统。长文件名优先保留开头和扩展名，悬停可查看全名。双击结果或按 Enter 打开详情侧栏，按 Esc 返回。
 
 ## 第一次使用
 
@@ -45,3 +49,9 @@
 ```
 
 `-Test` 在本项目的 work 目录内生成并清理样本，覆盖多来源去重、同路径冲突、异常 ZIP、收集复核、取消和万条目 ZIP。`-Preview` 额外运行界面测试，在 work 中输出 PNG。`-Stress` 覆盖 10 万条目和 128 MiB 样本。构建产物只有程序根目录的 EXE 需要随身携带。
+
+## 0.3.1 显示适配与验证
+
+启用每显示器 DPI 感知。缩放改变、结束窗口拖动或显示布局改变时，普通窗口会尝试回到目标屏幕的可用区域。小窗口会等比例缩放内容。
+
+在一台 2560 × 1440 显示器上运行窗口测试。使用 1366 × 728 可用区域和 100%、125%、150%、175%、200% 五档模拟渲染，检查首页主要控件和窗口边界。另用合成工作区测试负坐标副屏和副屏移除后的窗口定位。未在两台不同缩放的物理显示器间实际拖动。运行 `.\build.ps1 -Preview` 可复现这些检查。

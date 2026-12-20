@@ -9,10 +9,11 @@ using System.Windows.Interop;
 using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+[assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 [assembly: AssemblyTitle("FileLens · 备份内容对比")]
 [assembly: AssemblyProduct("FileLens")]
-[assembly: AssemblyVersion("0.3.0.0")]
-[assembly: AssemblyFileVersion("0.3.0.0")]
+[assembly: AssemblyVersion("0.3.1.0")]
+[assembly: AssemblyFileVersion("0.3.1.0")]
 
 namespace FileLens
 {
@@ -34,6 +35,7 @@ namespace FileLens
             {
                 var w = (Window)XamlReader.Load(input);
                 var frames = BitmapDecoder.Create(icon, BitmapCreateOptions.None, BitmapCacheOption.OnLoad).Frames; w.Icon=frames[frames.Count-1];
+                DisplayFit.Attach(w);
                 w.Width = Math.Min(w.Width, SystemParameters.WorkArea.Width);
                 w.Height = Math.Min(w.Height, SystemParameters.WorkArea.Height);
                 w.MinHeight = Math.Min(w.Height, w.MinHeight);

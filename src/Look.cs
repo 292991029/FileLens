@@ -13,14 +13,14 @@ namespace FileLens
     internal static class Look
     {
         const bool lens=true;
-        public static bool Dark {get;private set;}
+
         static SolidColorBrush Paint(string hex) {
             var brush=new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
             brush.Freeze();return brush;
         }
         static void Set(Window win,bool dark)
         {
-            Dark=dark;
+
             var colors=win.Resources;
             void Add(string name,string light,string night)=>colors[name]=Paint(dark?night:light);
             Add("Ink","#1A202B","#F4F5F8");
@@ -52,7 +52,7 @@ namespace FileLens
             var shape=(Path)win.FindName("ModeIcon");
             if(shape!=null)shape.Data=Geometry.Parse(dark?"M14,10 A4,4 0 1 1 6,10 A4,4 0 1 1 14,10 M10,1 V3 M10,17 V19 M1,10 H3 M17,10 H19 M3.6,3.6 L5,5 M15,15 L16.4,16.4 M3.6,16.4 L5,15 M15,5 L16.4,3.6":"M17.5,12.5 A8,8 0 0 1 7.5,2.5 A8,8 0 1 0 17.5,12.5 Z");
             var toggle=(Button)win.FindName("Mode");
-            if(toggle!=null)toggle.ToolTip=dark?"切换浅色":"切换深色";
+            toggle.ToolTip="选择外观 · "+(dark?"深色":"浅色");
         }
         public static string TypeOf(string ext)
         {
@@ -68,13 +68,13 @@ namespace FileLens
         }
         public static void Setup(Window win)
         {
-            Set(win,!lens);
+            ThemeMenu.Attach(win,!lens,Set);
             var chrome=new WindowChrome{CaptionHeight=51,ResizeBorderThickness=new Thickness(5),
                 CornerRadius=new CornerRadius(0),GlassFrameThickness=new Thickness(0),UseAeroCaptionButtons=false};
             WindowChrome.SetWindowChrome(win,chrome);
             WindowChrome.SetIsHitTestVisibleInChrome((UIElement)win.FindName("Tools"),true);
             Button Cmd(string name)=>(Button)win.FindName(name);
-            Cmd("Mode").Click+=(s,e)=>Set(win,!Dark);
+
             Cmd("Min").Click+=(s,e)=>win.WindowState=WindowState.Minimized;
             Cmd("Zoom").Click+=(s,e)=>win.WindowState=win.WindowState==WindowState.Maximized?WindowState.Normal:WindowState.Maximized;
             Cmd("Exit").Click+=(s,e)=>win.Close();
